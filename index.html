@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinnie Epoxy Floor Coating</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #376fa2;
+      --orange-dark: #2a5a8a;
+      --orange-light: #5d9ac7;
+      --charcoal: #111111;
+      --charcoal-2: #1A1A1A;
+      --charcoal-3: #222222;
+      --charcoal-4: #2C2C2C;
+      --white: #FFFFFF;
+      --mid-gray: #AAAAAA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--charcoal);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(17,17,17,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--orange);
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo-img-wrap {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo-img-wrap img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange) !important;
+      color: var(--white) !important;
+      padding: 8px 20px !important;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--orange-dark) !important; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: rgba(17,17,17,0.99);
+      padding: 24px 32px;
+      z-index: 999;
+      border-bottom: 2px solid var(--orange);
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--charcoal-4);
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: 68px;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('/Hero.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(17,17,17,0.97) 0%, rgba(17,17,17,0.65) 55%, rgba(17,17,17,0.88) 100%);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 32px 60px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+      min-height: calc(100vh - 68px);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .accent { color: var(--orange); display: block; }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 600;
+      color: var(--orange-light);
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--mid-gray);
+      margin-bottom: 36px;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 30px;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(249,115,22,0.15);
+    }
+
+    .hero-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+
+    .hero-card .card-sub {
+      font-size: 0.82rem;
+      color: #777;
+      margin-bottom: 22px;
+    }
+
+    .form-group { margin-bottom: 13px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 2px solid #E8E8E8;
+      border-radius: 7px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.87rem;
+      color: var(--charcoal);
+      background: #FAFAFA;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .btn-form {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-form:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-form:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .form-success {
+      display: none;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* SECTION SHARED */
+    section { padding: 88px 32px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--mid-gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .section-header { margin-bottom: 52px; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* SERVICES */
+    #services { background: var(--charcoal-2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--charcoal-3);
+      border: 2px solid var(--charcoal-4);
+      border-radius: 14px;
+      padding: 34px 26px;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--orange);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg { width: 28px; height: 28px; stroke: var(--white); fill: none; stroke-width: 2; }
+
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+
+    .service-card p { font-size: 0.87rem; color: var(--mid-gray); line-height: 1.65; }
+
+    /* WHERE WE WORK */
+    #where { background: var(--charcoal-2); }
+
+    .where-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .where-block {
+      background: var(--charcoal-3);
+      border: 2px solid var(--charcoal-4);
+      border-radius: 14px;
+      padding: 34px 20px 28px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .where-block:hover {
+      border-color: var(--orange);
+      background: rgba(55,111,162,0.07);
+      transform: translateY(-3px);
+    }
+
+    .where-block.highlight {
+      background: rgba(55,111,162,0.12);
+      border-color: var(--orange);
+    }
+
+    .where-block.highlight:hover {
+      background: rgba(55,111,162,0.2);
+    }
+
+    .where-svg {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 16px;
+      display: block;
+    }
+
+    .where-block h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .where-block.highlight h3 { color: var(--orange-light); }
+
+    .where-note {
+      text-align: center;
+      color: var(--mid-gray);
+      font-size: 0.88rem;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* GALLERY */
+    #gallery { background: var(--charcoal-2); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      background: var(--charcoal-3);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--charcoal-4);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gallery-item:hover { border-color: var(--orange); transform: scale(1.02); }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* ABOUT */
+    #about { background: var(--charcoal); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      line-height: 1.3;
+    }
+
+    .about-badge small { font-size: 0.72rem; font-weight: 600; display: block; opacity: 0.9; margin-top: 2px; }
+
+    .about-points { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
+
+    .about-point { display: flex; align-items: flex-start; gap: 14px; }
+
+    .about-point-icon {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      background: rgba(55,111,162,0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .about-point-icon svg { width: 16px; height: 16px; stroke: var(--orange); fill: none; stroke-width: 2.5; }
+
+    .about-point-text strong { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 3px; }
+
+    .about-point-text p { font-size: 0.84rem; color: var(--mid-gray); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--charcoal-2); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .testimonial-card {
+      background: var(--charcoal-3);
+      border: 2px solid var(--charcoal-4);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .testimonial-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+
+    .stars { color: var(--orange); font-size: 1rem; margin-bottom: 14px; letter-spacing: 3px; }
+
+    .testimonial-card blockquote {
+      font-size: 0.88rem;
+      color: #cccccc;
+      line-height: 1.7;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .testimonial-card cite {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--orange-light);
+    }
+
+    /* CONTACT */
+    #contact { background: var(--charcoal); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .contact-info > p {
+      color: var(--mid-gray);
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+    .contact-item { display: flex; align-items: center; gap: 16px; }
+
+    .contact-item-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: var(--orange);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-item-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; stroke-width: 2.5; }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 2px;
+    }
+
+    .contact-item-text a, .contact-item-text span {
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item-text a:hover { color: var(--orange); }
+
+    .contact-card {
+      background: var(--charcoal-3);
+      border: 2px solid var(--charcoal-4);
+      border-radius: 16px;
+      padding: 38px 34px;
+    }
+
+    .contact-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 5px; }
+
+    .contact-card > p { color: var(--mid-gray); font-size: 0.83rem; margin-bottom: 26px; }
+
+    .contact-card .form-group label { color: #999; }
+
+    .contact-card .form-group input,
+    .contact-card .form-group select,
+    .contact-card .form-group textarea {
+      background: var(--charcoal-4);
+      border-color: #3a3a3a;
+      color: var(--white);
+    }
+
+    .contact-card .form-group input::placeholder,
+    .contact-card .form-group textarea::placeholder { color: #666; }
+
+    .contact-card .form-group input:focus,
+    .contact-card .form-group select:focus,
+    .contact-card .form-group textarea:focus {
+      border-color: var(--orange);
+      background: #333;
+    }
+
+    .contact-card .form-group select option { background: var(--charcoal-4); color: var(--white); }
+
+    .contact-card .form-success {
+      background: rgba(46,125,50,0.18);
+      color: #81c784;
+      border-color: #388e3c;
+    }
+
+    /* ORANGE LINE */
+    .orange-line {
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange) 0%, var(--orange-light) 50%, var(--orange) 100%);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0A0A0A;
+      border-top: 2px solid var(--charcoal-4);
+      padding: 52px 32px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--charcoal-4);
+    }
+
+    .footer-logo-wrap {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-wrap img { height: 46px; width: auto; display: block; }
+
+    .footer-brand p { color: var(--mid-gray); font-size: 0.85rem; line-height: 1.65; max-width: 280px; }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul a {
+      color: var(--mid-gray);
+      text-decoration: none;
+      font-size: 0.87rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom p { color: #555; font-size: 0.78rem; }
+
+    .footer-bottom a { color: var(--orange); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-card { max-width: 520px; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      section { padding: 60px 20px; }
+      .hero-inner { padding: 48px 20px 40px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      .where-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 26px 18px; }
+      .contact-card { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo-img-wrap">
+      <img src="/34D74954-0D8D-40E3-B6D7-FA888023CBC3.png" alt="Vinnie Epoxy Floor Coating" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#where">Where We Work</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#where" onclick="closeMenu()">Where We Work</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMenu()">Free Quote</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          5 Years Experience
+        </div>
+        <h1 class="hero-title">
+          Vinnie Epoxy<br/>
+          <span class="accent">Floor Coating</span>
+        </h1>
+        <p class="hero-tagline">Professional Epoxy Flooring You Can Count On</p>
+        <p class="hero-sub">Indoor, outdoor, garages, commercial &amp; industrial — quality finishes every time.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Get a Free Quote
+          </a>
+          <a href="tel:0426613196" class="btn-secondary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call — 0426 613 196
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Get in Touch</h3>
+        <p class="card-sub">Tell us about your job — we'll get back to you fast.</p>
+        <form id="heroForm" onsubmit="submitForm(event,'heroForm','heroSuccess')">
+          <input type="hidden" name="access_key" value="9b697c3f-bfff-4d7c-9f8e-62c4aa6dbb0a" />
+          <input type="hidden" name="subject" value="New Enquiry — Vinnie Epoxy Floor Coating" />
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="Your phone number" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Your email address" required />
+          </div>
+          <div class="form-group">
+            <label>Type of Job</label>
+            <select name="job_type" required>
+              <option value="" disabled selected>Select job type</option>
+              <option>Residential Garage</option>
+              <option>Commercial</option>
+              <option>Industrial</option>
+              <option>Outdoor</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="Describe your job..."></textarea>
+          </div>
+          <button type="submit" class="btn-form">Send Enquiry</button>
+          <div class="form-success" id="heroSuccess">Thanks! We'll be in touch shortly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-desc">From surface prep to final coat — we handle every stage with care and precision.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h3>Concrete Grinding</h3>
+          <p>Proper surface prep is everything. We grind and profile concrete to ensure the best possible bond for your epoxy coating.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Epoxy Flooring</h3>
+          <p>High-performance epoxy systems applied with precision. Durable, chemical-resistant, and sharp-looking for years to come.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Self Levelling</h3>
+          <p>Perfect for uneven surfaces. Self-levelling epoxy creates a smooth, flat finish ideal for commercial and industrial spaces.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Concrete Sealing</h3>
+          <p>Protect your concrete from stains, moisture, and wear. Our sealing solutions extend the life of any floor surface.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- WHERE WE WORK -->
+  <section id="where">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Coverage</p>
+        <h2 class="section-title">Where We Work</h2>
+        <p class="section-desc">Based in Melton, VIC — servicing Melbourne and surrounding regions, and available Victoria wide for larger jobs.</p>
+      </div>
+      <div class="where-grid">
+        <div class="where-block">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-6.686-7-11a7 7 0 0 1 14 0c0 4.314-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <h3>Melton</h3>
+        </div>
+        <div class="where-block">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="9" width="4" height="12"/><rect x="10" y="5" width="4" height="16"/><rect x="17" y="12" width="4" height="9"/><path d="M1 21h22"/>
+          </svg>
+          <h3>Melbourne CBD</h3>
+        </div>
+        <div class="where-block">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-6.686-7-11a7 7 0 0 1 14 0c0 4.314-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <h3>Geelong</h3>
+        </div>
+        <div class="where-block">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-6.686-7-11a7 7 0 0 1 14 0c0 4.314-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <h3>Ballarat</h3>
+        </div>
+        <div class="where-block">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-6.686-7-11a7 7 0 0 1 14 0c0 4.314-7 11-7 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <h3>Bendigo</h3>
+        </div>
+        <div class="where-block highlight">
+          <svg class="where-svg" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6l4-2 6 3 5-2 3 2v12l-3-2-5 2-6-3-4 2V6z"/>
+            <line x1="7" y1="4" x2="7" y2="20"/><line x1="13" y1="7" x2="13" y2="19"/><line x1="18" y1="5" x2="18" y2="17"/>
+          </svg>
+          <h3>Victoria Wide</h3>
+        </div>
+      </div>
+      <p class="where-note">Got a job outside these areas? Get in touch — we travel for the right job.</p>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Project Gallery</h2>
+        <p class="section-desc">Real jobs, real results. Check back soon for photos of our completed projects.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="/1.png" alt="Epoxy garage floor — light grey flake finish" /></div>
+        <div class="gallery-item"><img src="/2.png" alt="Epoxy garage floor — dark charcoal flake finish" /></div>
+        <div class="gallery-item"><img src="/3.png" alt="Epoxy garage floor — salt and pepper finish" /></div>
+        <div class="gallery-item"><img src="/4.png" alt="Epoxy alfresco floor — light grey flake finish" /></div>
+        <div class="gallery-item"><img src="/5.png" alt="Epoxy commercial floor — Vinnie on site" /></div>
+        <div class="gallery-item"><img src="/6.png" alt="Epoxy self-levelling commercial floor" /></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-img-wrap">
+          <img src="/Hero.png" alt="Epoxy flooring by Vinnie" />
+          <div class="about-badge">
+            5 Years
+            <small>In the Industry</small>
+          </div>
+        </div>
+        <div class="about-content">
+          <p class="section-label">About Vinnie</p>
+          <h2 class="section-title">Owner-Operated.<br/>Every Job, Every Time.</h2>
+          <p class="section-desc">Vinnie Epoxy Floor Coating has been delivering quality epoxy flooring solutions for over 5 years. When you book with us, you get Vinnie himself on the job — no subcontractors, no shortcuts.</p>
+          <div class="about-points">
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="about-point-text">
+                <strong>5 Years in the Epoxy Game</strong>
+                <p>Proven experience across residential, commercial, and industrial projects.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="about-point-text">
+                <strong>Vinnie Does Every Job Himself</strong>
+                <p>You get the man himself on-site — hands-on quality control from start to finish.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="about-point-text">
+                <strong>Proper Surface Prep Every Time</strong>
+                <p>Most epoxy failures come from bad prep. We grind, clean, and prime before a single drop goes down.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="about-point-text">
+                <strong>Long-Lasting Results</strong>
+                <p>We use quality products and tested systems so your floor looks good for years, not months.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Customer Reviews</p>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-desc">Don't just take our word for it — here's what real customers have to say.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Provided a excellent service and finish product come up amazing. Highly recommend!"</blockquote>
+          <cite>— Simon D</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Absolutely love my new epoxy floor! Smooth finish, perfect shine, and top quality."</blockquote>
+          <cite>— Dakshyani</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Vinnie did our garage floor and it looks unreal. Clean, fast, and professional the whole way through."</blockquote>
+          <cite>— Jake M</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"We had our commercial warehouse done and couldn't be happier. Solid prep work, great finish, zero issues."</blockquote>
+          <cite>— Priya R</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Top bloke, does exactly what he says. Our outdoor area looks brand new. Will be using again."</blockquote>
+          <cite>— Brad T</cite>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Vinnie was unreal, shows up exactly when he says he's going to, really good communication and most importantly, did an AMAZING job!"</blockquote>
+          <cite>— Susan S</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="orange-line"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info">
+          <p class="section-label">Get in Touch</p>
+          <h2>Ready to Transform<br/>Your Floor?</h2>
+          <p>Get in touch for a free, no-obligation quote. We'll assess your space and give you a straight-up price.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <strong>Phone</strong>
+                <a href="tel:0426613196">0426 613 196</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <a href="mailto:Vinessen96@hotmail.com">Vinessen96@hotmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <strong>Free Quotes</strong>
+                <span>Available — no obligation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Send an Enquiry</h3>
+          <p>Fill in the form and we'll get back to you fast.</p>
+          <form id="contactForm" onsubmit="submitForm(event,'contactForm','contactSuccess')">
+            <input type="hidden" name="access_key" value="9b697c3f-bfff-4d7c-9f8e-62c4aa6dbb0a" />
+            <input type="hidden" name="subject" value="New Enquiry — Vinnie Epoxy Floor Coating" />
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="Your phone number" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="Your email address" required />
+            </div>
+            <div class="form-group">
+              <label>Type of Job</label>
+              <select name="job_type" required>
+                <option value="" disabled selected>Select job type</option>
+                <option>Residential Garage</option>
+                <option>Commercial</option>
+                <option>Industrial</option>
+                <option>Outdoor</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea name="message" placeholder="Describe your job..."></textarea>
+            </div>
+            <button type="submit" class="btn-form">Send Enquiry</button>
+            <div class="form-success" id="contactSuccess">Thanks! We'll be in touch shortly.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="/34D74954-0D8D-40E3-B6D7-FA888023CBC3.png" alt="Vinnie Epoxy Floor Coating" />
+        </div>
+        <p>Professional epoxy flooring for residential, commercial, and industrial spaces. Quality finishes you can count on.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Concrete Grinding</a></li>
+          <li><a href="#services">Epoxy Flooring</a></li>
+          <li><a href="#services">Self Levelling</a></li>
+          <li><a href="#services">Concrete Sealing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0426613196">0426 613 196</a></li>
+          <li><a href="mailto:Vinessen96@hotmail.com">Vinessen96@hotmail.com</a></li>
+          <li><a href="https://www.vinnieepoxyfloorcoating.com.au">www.vinnieepoxyfloorcoating.com.au</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Vinnie Epoxy Floor Coating. All rights reserved.</p>
+      <p><a href="https://www.itscold.com.au">Website Designed by Go Polar Creative</a></p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    async function submitForm(e, formId, successId) {
+      e.preventDefault();
+      var form = document.getElementById(formId);
+      var successEl = document.getElementById(successId);
+      var btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        var json = await res.json();
+        if (json.success) {
+          form.reset();
+          successEl.style.display = 'block';
+          btn.textContent = 'Sent!';
+          setTimeout(function() {
+            successEl.style.display = 'none';
+            btn.textContent = 'Send Enquiry';
+            btn.disabled = false;
+          }, 5000);
+        } else {
+          btn.textContent = 'Send Enquiry';
+          btn.disabled = false;
+          alert('Something went wrong. Please try again or call us on 0426 613 196.');
+        }
+      } catch(err) {
+        btn.textContent = 'Send Enquiry';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again or call us on 0426 613 196.');
+      }
+    }
+  </script>
+</body>
+</html>
